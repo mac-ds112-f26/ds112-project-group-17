@@ -12,34 +12,89 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Emma C. (Member 1)",
+    "title": "Member 1: Emma C.",
     "section": "",
     "text": "Your exploratory data analysis of the team datasets go here.\nDataset: https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md\n\nCodelibrary(tidyverse)\nlibrary(janitor)\nlibrary(here)\nlibrary(fs)\ncoffee_survey &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-05-14/coffee_survey.csv')\n\nhead(coffee_survey)\n\n# A tibble: 6 × 57\n  submission_id age   cups  where_drink brew  brew_other purchase purchase_other\n  &lt;chr&gt;         &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt;    &lt;chr&gt;         \n1 gMR29l        18-2… &lt;NA&gt;  &lt;NA&gt;        &lt;NA&gt;  &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n2 BkPN0e        25-3… &lt;NA&gt;  &lt;NA&gt;        Pod/… &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n3 W5G8jj        25-3… &lt;NA&gt;  &lt;NA&gt;        Bean… &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n4 4xWgGr        35-4… &lt;NA&gt;  &lt;NA&gt;        Coff… &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n5 QD27Q8        25-3… &lt;NA&gt;  &lt;NA&gt;        Pour… &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n6 V0LPeM        55-6… &lt;NA&gt;  &lt;NA&gt;        Pod/… &lt;NA&gt;       &lt;NA&gt;     &lt;NA&gt;          \n# ℹ 49 more variables: favorite &lt;chr&gt;, favorite_specify &lt;chr&gt;, additions &lt;chr&gt;,\n#   additions_other &lt;chr&gt;, dairy &lt;chr&gt;, sweetener &lt;chr&gt;, style &lt;chr&gt;,\n#   strength &lt;chr&gt;, roast_level &lt;chr&gt;, caffeine &lt;chr&gt;, expertise &lt;dbl&gt;,\n#   coffee_a_bitterness &lt;dbl&gt;, coffee_a_acidity &lt;dbl&gt;,\n#   coffee_a_personal_preference &lt;dbl&gt;, coffee_a_notes &lt;chr&gt;,\n#   coffee_b_bitterness &lt;dbl&gt;, coffee_b_acidity &lt;dbl&gt;,\n#   coffee_b_personal_preference &lt;dbl&gt;, coffee_b_notes &lt;chr&gt;, …\n\n\n\nUsed this to view the data and we can see there are a lot of NA values so we need to specify what we are looking at.\n\n\nCodelibrary(tidyverse)\n\n# Create a small, focused dataset for your analysis\ncups_summary &lt;- coffee_survey |&gt;\n  select(age, cups, where_drink) |&gt;\n  drop_na()\nhead(cups_summary)\n\n# A tibble: 6 × 3\n  age             cups        where_drink                                 \n  &lt;chr&gt;           &lt;chr&gt;       &lt;chr&gt;                                       \n1 25-34 years old Less than 1 At a cafe                                   \n2 &lt;18 years old   2           On the go, At a cafe, At home, At the office\n3 25-34 years old 1           At the office                               \n4 &lt;18 years old   3           At home, At the office, At a cafe           \n5 &gt;65 years old   3           At the office, At a cafe                    \n6 25-34 years old 1           At home, At the office, On the go           \n\n\n\nSpecifed the criteria that we would look at. From this we were able to see the relationship between coffee preferances and age.\n\n\nCodecups_summary &lt;- coffee_survey |&gt;\n  select(age, where_drink, favorite) |&gt;\n  drop_na()\nhead(cups_summary)\n\n# A tibble: 6 × 3\n  age             where_drink                                  favorite         \n  &lt;chr&gt;           &lt;chr&gt;                                        &lt;chr&gt;            \n1 18-24 years old At a cafe, At the office, At home, On the go Pourover         \n2 25-34 years old At a cafe                                    Regular drip cof…\n3 &lt;18 years old   On the go, At a cafe, At home, At the office Other            \n4 25-34 years old At the office                                Pourover         \n5 &lt;18 years old   At home, At the office, At a cafe            Pourover         \n6 &gt;65 years old   At the office, At a cafe                     Cortado          \n\n\n\nContinued to specify the criteria that we would look at. From this we were able to see the relationship between other coffee preferances and age.\n\n\nCodelibrary(tidyverse)\n\n# Load the dataset directly from GitHub\ncoffee_survey &lt;- read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-05-14/coffee_survey.csv\")\n\ntop_reasons &lt;- coffee_survey |&gt;\n  filter(!is.na(why_drink)) |&gt;\n  separate_rows(why_drink, sep = \",\\\\s*\") |&gt;\n  count(why_drink, sort = TRUE) |&gt;\n  mutate(pct_of_respondents = round(n / sum(!is.na(coffee_survey$why_drink)) * 100, 1))\n\nprint(top_reasons)\n\n# A tibble: 5 × 3\n  why_drink                          n pct_of_respondents\n  &lt;chr&gt;                          &lt;int&gt;              &lt;dbl&gt;\n1 It tastes good                  3355               94  \n2 I need the caffeine             2021               56.6\n3 I need the ritual               1922               53.9\n4 It makes me go to the bathroom   465               13  \n5 Other                            168                4.7\n\n\n\nAttempted to see if there is any relationships between age and reasons for drinking coffee.\n\n\nCodelibrary(tidyverse)\n\ncoffee_survey &lt;- read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-05-14/coffee_survey.csv\")\n\ncoffee_survey |&gt;\n  filter(!is.na(why_drink)) |&gt;\n  # Standardize order of reasons inside each string so \"A, B\" and \"B, A\" match\n  mutate(\n    combo = map_chr(str_split(why_drink, \",\\\\s*\"), ~ paste(sort(.x), collapse = \" + \"))\n  ) |&gt;\n  count(combo, sort = TRUE) |&gt;\n  slice_head(n = 10) |&gt;\n  ggplot(aes(x = n, y = reorder(combo, n))) +\n  geom_col(fill = \"#6F4E37\", width = 0.7) +\n  geom_text(aes(label = n), hjust = -0.2, size = 3.5) +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.12))) +\n  labs(\n    title = \"Top 10 Combinations of Reasons People Drink Coffee\",\n    x = \"Number of Respondents\",\n    y = NULL\n  ) +\n  theme_minimal()",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Emma C. (Member 1)</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1: Emma C.</span>"
     ]
   },
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2: Anna F.",
+    "title": "Member 2 - Anna F.",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.\n##Instructions As individuals, not as a team, each member should perform an exploratory data analysis (EDA) on one of the project dataset and add the results into their respective Quarto file under the eda folder of the project repository.\n\nCodelibrary(tidyverse)",
+    "text": "What types of coffee do people drink (ex: black, latte)?\nYour exploratory data analysis of the team datasets go here.\nDataset: https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md\nCodecoffee_small |&gt;\n  filter(!is.na(favorite)) |&gt;\n  count(favorite) |&gt;\n  ggplot(aes(x = n, y = fct_reorder(favorite, n), fill = n)) +\n  geom_col() +\n  scale_fill_viridis_c(guide = \"none\") +\n  theme_classic() +\n  labs(x = \"Number of respondents\", y = \"Favorite coffee drink\",\n       title = \"Most Popular Coffee Drinks\")",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2: Anna F.</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 - Anna F.</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#what-trends-of-coffee-additives-are-there-ex-sweet-cream-cold-foam-etc",
+    "href": "eda/eda-member2.html#what-trends-of-coffee-additives-are-there-ex-sweet-cream-cold-foam-etc",
+    "title": "Member 2 - Anna F.",
+    "section": "What trends of coffee additives are there? (ex: sweet, cream, cold foam etc)",
+    "text": "What trends of coffee additives are there? (ex: sweet, cream, cold foam etc)\n\nCodeadditions_summary &lt;- coffee_small |&gt;\n  filter(!is.na(additions)) |&gt;\n  summarize(\n    `Nothing (black)`  = mean(str_detect(additions, \"black\")),\n    `Milk or creamer`  = mean(str_detect(additions, \"Milk\")),\n    `Sugar/sweetener`  = mean(str_detect(additions, \"Sugar\")),\n    `Flavor syrup`     = mean(str_detect(additions, \"syrup\")),\n    `Other`            = mean(str_detect(additions, \"Other\"))\n  ) |&gt;\n  pivot_longer(everything(), names_to = \"addition\", values_to = \"prop\")\n\nadditions_summary |&gt;\n  ggplot(aes(x = prop, y = fct_reorder(addition, prop), fill = addition)) +\n  geom_col() +\n  scale_x_continuous(labels = scales::percent) +\n  scale_fill_viridis_d(guide = \"none\") +\n  theme_classic() +\n  labs(x = \"Percent of respondents\", y = \"Addition\",\n       title = \"What People Add to Their Coffee\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 - Anna F.</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#building-off-of-emmas-question-of-where-they-drink-their-coffee",
+    "href": "eda/eda-member2.html#building-off-of-emmas-question-of-where-they-drink-their-coffee",
+    "title": "Member 2 - Anna F.",
+    "section": "building off of Emma’s question of where they drink their coffee",
+    "text": "building off of Emma’s question of where they drink their coffee",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 - Anna F.</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member2.html#where-are-they-drinking-their-coffee-and-how-does-it-related-to-where-they-work-ex-home-office",
+    "href": "eda/eda-member2.html#where-are-they-drinking-their-coffee-and-how-does-it-related-to-where-they-work-ex-home-office",
+    "title": "Member 2 - Anna F.",
+    "section": "Where are they drinking their coffee and how does it related to where they work? (ex: home, office)",
+    "text": "Where are they drinking their coffee and how does it related to where they work? (ex: home, office)\n\nCodecoffee_small |&gt;\n  filter(!is.na(where_drink), !is.na(wfh)) |&gt;\n  separate_longer_delim(where_drink, delim = \", \") |&gt;\n  group_by(wfh) |&gt;\n  mutate(n_people = n_distinct(submission_id)) |&gt;\n  group_by(wfh, where_drink) |&gt;\n  summarize(prop = n() / first(n_people), .groups = \"drop\") |&gt;\n  ggplot(aes(x = prop, y = fct_reorder(where_drink, prop), fill = wfh)) +\n  geom_col(position = \"dodge\") +\n  scale_x_continuous(labels = scales::percent) +\n  scale_fill_viridis_d(end = 0.8) +\n  theme_classic() +\n  labs(x = \"Percent of respondents\", y = \"Where they drink coffee\",\n       fill = \"Work arrangement\",\n       title = \"Where People Drink Coffee\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 - Anna F.</span>"
     ]
   },
   {
     "objectID": "eda/eda-member3.html",
     "href": "eda/eda-member3.html",
-    "title": "Member 3 First Name & Last Name Initial",
+    "title": "Member 3 - Jefferson Cunin",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "How much money do people spend on coffee each month?\nYour exploratory data analysis of the team datasets go here.— title: “Member 3 - Jeff” —\nDataset: https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md\nFor my exploratory data analysis, I want to focus on how much people spend on coffee and how their coffee expertise relates to their spending and brewing habits.\nI created a smaller dataset focusing on coffee spending, expertise, brewing methods, and willingness to pay. This makes it easier to explore the variables that relate to my research questions.\nI checked for missing values and looked at the different responses for each variable before creating my visualizations.\nCodecoffee_spending |&gt;\n  filter(!is.na(total_spend)) |&gt;\n  count(total_spend) |&gt;\n  ggplot(aes(x = n, \n             y = fct_reorder(total_spend, n),\n             fill = n)) +\n  geom_col() +\n  scale_fill_viridis_c(guide = \"none\") +\n  theme_minimal() +\n  labs(\n    title = \"How Much Do People Spend on Coffee?\",\n    subtitle = \"Monthly spending among coffee survey respondents\",\n    x = \"Number of respondents\",\n    y = \"Monthly coffee spending\"\n  )\n\n\n\nMonthly coffee spending among survey respondents.\nI wanted to see how much money people typically spend on coffee each month. This visualization allows me to compare spending categories and identify the most common amount spent.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 - Jefferson Cunin</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#is-there-a-relationship-between-coffee-expertise-and-monthly-spending",
+    "href": "eda/eda-member3.html#is-there-a-relationship-between-coffee-expertise-and-monthly-spending",
+    "title": "Member 3 - Jefferson Cunin",
+    "section": "Is there a relationship between coffee expertise and monthly spending?",
+    "text": "Is there a relationship between coffee expertise and monthly spending?\n\nCodecoffee_spending |&gt;\n  filter(!is.na(total_spend), !is.na(expertise)) |&gt;\n  ggplot(aes(x = total_spend, \n             y = expertise,\n             fill = total_spend)) +\n  geom_boxplot() +\n  scale_fill_viridis_d(guide = \"none\") +\n  coord_flip() +\n  theme_minimal() +\n  labs(\n    title = \"Coffee Expertise and Monthly Spending\",\n    subtitle = \"Comparing expertise across spending categories\",\n    x = \"Monthly coffee spending\",\n    y = \"Self-reported coffee expertise\"\n  )\n\n\n\nCoffee expertise across monthly spending categories.\n\n\n\nI wanted to build off my first visualization by looking at whether people with more coffee expertise tend to spend more money on coffee. The boxplots help compare the median expertise and variation within each spending category.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 - Jefferson Cunin</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#do-people-with-different-levels-of-coffee-expertise-use-different-brewing-methods",
+    "href": "eda/eda-member3.html#do-people-with-different-levels-of-coffee-expertise-use-different-brewing-methods",
+    "title": "Member 3 - Jefferson Cunin",
+    "section": "Do people with different levels of coffee expertise use different brewing methods?",
+    "text": "Do people with different levels of coffee expertise use different brewing methods?\n\nCodebrew_summary &lt;- coffee_spending |&gt;\n  filter(!is.na(brew), !is.na(expertise)) |&gt;\n  separate_longer_delim(brew, delim = \", \") |&gt;\n  distinct(submission_id, brew, .keep_all = TRUE) |&gt;\n  group_by(brew) |&gt;\n  summarize(\n    avg_expertise = mean(expertise),\n    respondents = n(),\n    .groups = \"drop\"\n  ) |&gt;\n  filter(respondents &gt;= 20)\n\nbrew_summary |&gt;\n  ggplot(aes(x = avg_expertise,\n             y = fct_reorder(brew, avg_expertise),\n             size = respondents,\n             color = avg_expertise)) +\n  geom_point() +\n  scale_color_viridis_c() +\n  theme_minimal() +\n  labs(\n    title = \"Coffee Expertise by Brewing Method\",\n    subtitle = \"Brewing methods with at least 20 respondents\",\n    x = \"Average coffee expertise\",\n    y = \"Brewing method\",\n    size = \"Number of respondents\",\n    color = \"Average expertise\"\n  )\n\n\n\nAverage coffee expertise by brewing method.\n\n\n\nFor my final visualization, I wanted to explore whether people with more coffee expertise use different brewing methods. The position and color of each point represent average expertise, while the size represents how many people use that brewing method.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 - Jefferson Cunin</span>"
     ]
   },
   {
