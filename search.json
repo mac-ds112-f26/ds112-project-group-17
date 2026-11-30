@@ -23,12 +23,12 @@
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
+    "title": "Member 2: Anna F.",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Your exploratory data analysis of the team datasets go here.\n##Instructions As individuals, not as a team, each member should perform an exploratory data analysis (EDA) on one of the project dataset and add the results into their respective Quarto file under the eda folder of the project repository.\n\nCodelibrary(tidyverse)",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2: Anna F.</span>"
     ]
   },
   {
