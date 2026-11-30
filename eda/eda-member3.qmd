@@ -1,5 +1,158 @@
 ---
-title: "Member 3 First Name & Last Name Initial"
+title: "Member 3 - Jefferson Cunin"
 ---
 
-Your exploratory data analysis of the team datasets go here.
+Your exploratory data analysis of the team datasets go here.---
+title: "Member 3 - Jeff"
+---
+
+Dataset: https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md
+
+For my exploratory data analysis, I want to focus on how much people spend on coffee and how their coffee expertise relates to their spending and brewing habits.
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(here)
+library(fs)
+
+coffee_survey <- read_csv("https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-05-14/coffee_survey.csv")
+
+head(coffee_survey)
+dim(coffee_survey)
+```
+
+```{r}
+coffee_spending <- coffee_survey |>
+  select(submission_id, total_spend, expertise, 
+         brew, spent_equipment, most_willing)
+
+head(coffee_spending)
+summary(coffee_spending)
+```
+
+I created a smaller dataset focusing on coffee spending, expertise, brewing methods, and willingness to pay. This makes it easier to explore the variables that relate to my research questions.
+
+
+```{r}
+coffee_spending |>
+  summarize(across(everything(), ~ sum(is.na(.x))))
+```
+
+```{r}
+coffee_spending |> count(total_spend, sort = TRUE)
+coffee_spending |> count(expertise, sort = TRUE)
+coffee_spending |> count(spent_equipment, sort = TRUE)
+coffee_spending |> count(most_willing, sort = TRUE)
+```
+
+I checked for missing values and looked at the different responses for each variable before creating my visualizations.
+
+## How much money do people spend on coffee each month?
+
+```{r}
+#| fig.cap: "Monthly coffee spending among survey respondents."
+#| fig.alt: "Horizontal bar chart showing the number of respondents in each monthly coffee spending category."
+
+coffee_spending |>
+  filter(!is.na(total_spend)) |>
+  count(total_spend) |>
+  ggplot(aes(x = n, 
+             y = fct_reorder(total_spend, n),
+             fill = n)) +
+  geom_col() +
+  scale_fill_viridis_c(guide = "none") +
+  theme_minimal() +
+  labs(
+    title = "How Much Do People Spend on Coffee?",
+    subtitle = "Monthly spending among coffee survey respondents",
+    x = "Number of respondents",
+    y = "Monthly coffee spending"
+  )
+```
+
+I wanted to see how much money people typically spend on coffee each month. This visualization allows me to compare spending categories and identify the most common amount spent.
+
+
+## Is there a relationship between coffee expertise and monthly spending?
+
+```{r}
+#| fig.cap: "Coffee expertise across monthly spending categories."
+#| fig.alt: "Boxplots comparing self-reported coffee expertise across different monthly coffee spending categories."
+
+coffee_spending |>
+  filter(!is.na(total_spend), !is.na(expertise)) |>
+  ggplot(aes(x = total_spend, 
+             y = expertise,
+             fill = total_spend)) +
+  geom_boxplot() +
+  scale_fill_viridis_d(guide = "none") +
+  coord_flip() +
+  theme_minimal() +
+  labs(
+    title = "Coffee Expertise and Monthly Spending",
+    subtitle = "Comparing expertise across spending categories",
+    x = "Monthly coffee spending",
+    y = "Self-reported coffee expertise"
+  )
+```
+
+I wanted to build off my first visualization by looking at whether people with more coffee expertise tend to spend more money on coffee. The boxplots help compare the median expertise and variation within each spending category.
+
+
+## Do people with different levels of coffee expertise use different brewing methods?
+
+```{r}
+#| fig.cap: "Average coffee expertise by brewing method."
+#| fig.alt: "A point plot comparing the average coffee expertise of respondents across different home brewing methods."
+
+brew_summary <- coffee_spending |>
+  filter(!is.na(brew), !is.na(expertise)) |>
+  separate_longer_delim(brew, delim = ", ") |>
+  distinct(submission_id, brew, .keep_all = TRUE) |>
+  group_by(brew) |>
+  summarize(
+    avg_expertise = mean(expertise),
+    respondents = n(),
+    .groups = "drop"
+  ) |>
+  filter(respondents >= 20)
+
+brew_summary |>
+  ggplot(aes(x = avg_expertise,
+             y = fct_reorder(brew, avg_expertise),
+             size = respondents,
+             color = avg_expertise)) +
+  geom_point() +
+  scale_color_viridis_c() +
+  theme_minimal() +
+  labs(
+    title = "Coffee Expertise by Brewing Method",
+    subtitle = "Brewing methods with at least 20 respondents",
+    x = "Average coffee expertise",
+    y = "Brewing method",
+    size = "Number of respondents",
+    color = "Average expertise"
+  )
+```
+
+For my final visualization, I wanted to explore whether people with more coffee expertise use different brewing methods. The position and color of each point represent average expertise, while the size represents how many people use that brewing method.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
