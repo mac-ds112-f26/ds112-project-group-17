@@ -42,6 +42,26 @@ coffee_small |>
   labs(x = "Number of respondents", y = "Favorite coffee drink",
        title = "Most Popular Coffee Drinks")
 ```
+## drink preferences by age!
+```{r}
+coffee_small |>
+  filter(!is.na(favorite), !is.na(age)) |>
+  count(age, favorite) |>
+  group_by(age) |>
+  mutate(pct = n / sum(n)) |>
+  ungroup() |>
+  mutate(age = fct_relevel(age, "<18 years old", "18-24 years old", "25-34 years old",
+                           "35-44 years old", "45-54 years old", "55-64 years old",
+                           ">65 years old")) |>
+  ggplot(aes(x = age, y = fct_reorder(favorite, n, .fun = sum), fill = pct)) +
+  geom_tile(color = "white") +
+  scale_fill_viridis_c(labels = scales::percent) +
+  theme_classic() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) + scale_x_discrete(labels = ~ str_remove(.x, " years old")) +
+  labs(x = "Age group", y = "Favorite coffee drink",
+       fill = "Percent of\nage group",
+       title = "Favorite Coffee Drinks by Age")
+```
 
 
 ## What trends of coffee additives are there? (ex: sweet, cream, cold foam etc)
