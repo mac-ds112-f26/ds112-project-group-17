@@ -1,10 +1,157 @@
 ---
 title: "Report"
 ---
+---
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+---
 
-Your report goes here.
+## Motivation
+When thinking about students, there is one common tool that many use in the morning to set them off for a productive today. That tool is caffeine. Upon considering that, our group knew we wanted to do our research on caffeine usage, but we also knew we did not want to wrangle our own data. We looked at existing data focusing on caffeinated beverages and found a data set on coffee that piqued our interest. As we explored the data, we gained a curiosity in the economic and behavioral drivers behind how people drink coffee. Understanding people's coffee habits has been helpful for us to see how coffee is reflected in people's routines which has been interesting, but for the general public this research has greater significance by showing coffee roasters, cafes, coffee enthusiast, or anyone with an interest in the coffee economy consumption trends.
 
+## Research Question and Background
+From this, we generated the our research question: How do drink complexity, lifestyle, and perceived coffee expertise shape consumer preferences and monthly spending? To do this, we created visualizations that could segment coffee drinkers across age groups, work arrangements, and brewing styles. We also were able to distinguish between preferences of different types of coffee forms. Finishing off our data analysis, we attempted to evaluate whether higher self-rated coffee expertise and manual brewing complexity led to higher monthly spending on coffee. 
+In order to clearly describe our findings, we defined two unclear items in our data set: pour-over and expertise. Pour-over is a technique that involves a manual filter where ground up coffee beans are placed into a paper filter which then has water poured through it to make coffee. Expertise was measured via a survey question asking "how would you rate your own coffee expertise?" (1 = beginner, 10 = expert). Because this is self-reported, it reflects a respondent's perceived confidence and coffee knowledge rather than an objective test.
+
+## Data
+Our data itself came from a 57-question survey that was sent to 4,000 U.S. people that participated in a test made by coffee educator James Hoffmann and specialty coffee brand Cometter called The Great American Coffee Taste test. The test was a live YouTube blind tasting that invited participants to share their demographics, brewing habits, taste preferences, and spending. The data itself contains 4,042 observations and 57 variables. In order to make data more visually appealing and understandable we cleaned our data a bit for conducting visualizations.
+
+## Data Insights
+The first aspect of our question we wanted to look into was drink complexity. Upon doing our initial research, we found, surprisingly, that over 65% of the respondents drink their coffee black and fewer than 15% use sugar or flavor syrups. Additionally, pour over was the single most popular drink, while sweet blended drinks were rank last. This surprised us because we felt that most people we see drink coffee with more additives. We concluded that this could be explained by the demographics of the people we are around (younger adults) so we repeated the same graphics but included age and found that there was a slight relationship between age and the drink/how it was made.
 ```{r}
-# a test code chunk
+
 ```
 
+```{r}
+library(tidyverse)
+library(janitor)
+library(here)
+library(fs)
+coffee_survey <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-05-14/coffee_survey.csv')
+
+age_levels <- c("<18", "18-24", "25-34", "35-44", "45-54", "55-64", ">65")
+
+coffee_survey %>%
+  filter(!is.na(age), !is.na(favorite), favorite != "Other") %>%
+  mutate(
+    age_short = str_remove(age, " years old"),
+    age_short = factor(age_short, levels = age_levels),
+    drink_style = case_when(
+      favorite %in% c("Pourover", "Regular drip coffee", "Espresso", "Americano", "Cold brew") ~ "Simple / Unsweetened",
+      favorite %in% c("Latte", "Cappuccino", "Cortado", "Iced coffee") ~ "Milk-Based / Moderate",
+      favorite %in% c("Mocha", "Blended drink (e.g. Frappuccino)") ~ "Sweet / Complex"
+    ),
+    drink_style = factor(drink_style, levels = c(
+      "Simple / Unsweetened",
+      "Milk-Based / Moderate",
+      "Sweet / Complex"
+    ))
+  ) %>%
+  ggplot(aes(x = age_short, fill = drink_style)) +
+  geom_bar(position = "fill") +
+  scale_y_continuous(labels = scales::percent_format()) +
+  scale_fill_viridis_d(option = "viridis", direction = -1) +
+  labs(
+    title = "Favorite Coffee Drink Style by Age",
+    subtitle = "Share of respondents preferring simple, milk-based, or sweet drinks",
+    x = "Age Group (Years)",
+    y = "Percent of Respondents",
+    fill = "Drink Style"
+  ) +
+  theme_minimal(base_size = 13)
+```
+The next aspect of our question was the role of lifestyle in coffee consumption. We found that work heavily shapes where the coffee was consumed. At-home brewing dominates across all groups, especially remote workers. Hybrid and in-person workers were more likely to drink coffee at the office. Furthermore, coffee is driven by experience rather than a pure tool. The number one motivation for people to drink coffee was to have caffeine, because it was a part of their ritual, and the taste of it combined.
+```{r}
+coffee_small <- coffee_survey 
+
+additions_summary <- coffee_small |>
+  filter(!is.na(additions)) 
+coffee_small |>
+  filter(!is.na(where_drink), !is.na(wfh)) |>
+  separate_longer_delim(where_drink, delim = ", ") |>
+  group_by(wfh) |>
+  mutate(n_people = n_distinct(submission_id)) |>
+  group_by(wfh, where_drink) |>
+  summarize(prop = n() / first(n_people), .groups = "drop") |>
+  ggplot(aes(x = prop, y = fct_reorder(where_drink, prop), fill = wfh)) +
+  geom_col(position = "dodge") +
+  scale_x_continuous(labels = scales::percent) +
+  scale_fill_viridis_d(end = 0.8) +
+  theme_classic() +
+  labs(x = "Percent of respondents", y = "Where they drink coffee",
+       fill = "Work arrangement",
+       title = "Where People Drink Coffee")
+```
+```{r}
+coffee_survey %>%
+  filter(!is.na(why_drink)) %>%
+  mutate(
+    why_clean = why_drink %>%
+      str_replace_all("I need the caffeine", "Caffeine") %>%
+      str_replace_all("I need the ritual", "Ritual") %>%
+      str_replace_all("It tastes good", "Taste") %>%
+      str_replace_all("It makes me go to the bathroom", "Digestion") %>%
+      # Split selections, sort alphabetically so identical combos merge, and rejoin
+      str_split(", | \\+ ") %>%
+      map_chr(~ paste(sort(str_trim(.x)), collapse = " + "))
+  ) %>%
+  count(why_clean, sort = TRUE) %>%
+  slice_head(n = 10) %>%
+  ggplot(aes(x = reorder(why_clean, n), y = n, fill = n)) +
+  geom_col(show.legend = FALSE) +
+  geom_text(aes(label = n), hjust = -0.15, size = 4) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.12))) +
+  scale_fill_viridis_c(option = "viridis") +
+  labs(
+    title = "Top 10 Motivations for Drinking Coffee",
+    subtitle = "Most common combinations of reasons",
+    x = NULL,
+    y = "Number of Respondents"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(face = "bold")
+  )
+```
+
+Our last part of the question looked into user expertise in making their coffee and how it corresponded to how much the consumer spent on the coffee.We found that self-reported expertise strongly aligns with brewing complexity. Manual methods like espresso (~6.4/10) and pour-over (~6.3/10) attract the highest average expertise, while convenience methods like instant coffee and pod machines sit at the bottom (~5.2/10). Financially, most respondents spend $20–$60 per month, but comparing expertise across spending brackets reveals a sharp divide at the extremes: respondents spending under $20/month report the lowest median expertise (4/10), while those spending over $100/month report the highest (7/10).
+```{r}
+coffee_spending <- coffee_survey 
+
+#| fig.cap: "Coffee expertise across monthly spending categories."
+#| fig.alt: "Boxplots comparing self-reported coffee expertise across different monthly coffee spending categories."
+
+spend_levels <- c("<$20", "$20-$40", "$40-$60", "$60-$80", "$80-$100", ">$100")
+
+coffee_spending |>
+  filter(!is.na(total_spend), !is.na(expertise)) |>
+  mutate(total_spend = factor(total_spend, levels = spend_levels)) |>
+  ggplot(aes(x = total_spend, 
+             y = expertise,
+             fill = total_spend)) +
+  geom_boxplot() +
+  scale_fill_viridis_d(guide = "none") +
+  coord_flip() +
+  theme_minimal() +
+  labs(
+    title = "Coffee Expertise and Monthly Spending",
+    subtitle = "Comparing expertise across spending categories",
+    x = "Monthly coffee spending",
+    y = "Self-reported coffee expertise (1–10)"
+  
+  )
+```
+
+## Conclusions
+Our findings demonstrate that baseline coffee habits are anchored by daily routine, taste, and at-home convenience, while perceived expertise and brewing complexity are the primary differentiators of monthly spending. Casual drinkers who rely on quick, automated methods (pods or instant coffee) tend to rate their expertise lower and spend under $20/month. Conversely, consumers who invest time in manual brewing methods like pour-over and espresso—a preference that becomes even more common in older age brackets—report higher expertise and spend significantly more each month. Age can also impact the type of coffee drink the consumer prefers and consumes. For coffee businesses, this highlights three distinct consumer segments: convenience-focused everyday drinkers, high-value enthusiasts willing to pay for specialty beans and brewing gear, and normally younger people who like additives and "fun" coffee drinks.
+
+## Limitations
+Despite our findings, we do feel our research has some limitations. First there could potentially be some selection bias. Because participants self-selected from James Hoffmann's specialty-coffee YouTube audience, the sample skews heavily toward knowledgeable enthusiasts (hence why pour-over and black coffee rank #1) rather than representing the average U.S. coffee drinker. Second some of the variables we used such as expertise are subjective and depend on the participant and how honest they were. 
+
+## Future Work
+If we had more time to delve deeper into this topic, we would like to have more test subjects that represent a broader population. It would also be interesting to see how geographic location impacts answers. 

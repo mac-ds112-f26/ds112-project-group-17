@@ -92,9 +92,7 @@ format:
     code-line-numbers: true
     code-block-bg: true
     code-block-border-left: "#1482FA"
-    code-tools: true
     page-layout: full
-    code-fold: true
     number-sections: false
     toc-expand: true
     # grid:
