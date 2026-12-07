@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -440,7 +405,7 @@ cookieconsent.run({
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../appx/proposal.html">Appendices</a></li><li class="breadcrumb-item"><a href="../appx/proposal.html"><span class="chapter-title">Caffeine Intake as a Function of Coffee Preferences</span></a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Appendix A — Caffeine Intake as a Function of Coffee Preferences</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<h1 class="title">Appendix A — Caffeine Intake as a Function of Coffee Preferences</h1>
 </div>
 
 
@@ -508,8 +473,6 @@ cookieconsent.run({
 <li>We will split up work evenly and skim the other person’s work to ensure we both understand what’s happening.</li>
 </ul>
 
-
-<!-- -->
 
 </section>
 
@@ -597,57 +560,6 @@ cookieconsent.run({
         container: window.document.getElementById('quarto-embedded-source-code-modal')
       });
       clipboardModal.on('success', onCopySuccess);
-    }
-    const viewSource = window.document.getElementById('quarto-view-source') ||
-                       window.document.getElementById('quarto-code-tools-source');
-    if (viewSource) {
-      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-      viewSource.addEventListener("click", function(e) {
-        if (sourceUrl) {
-          // rstudio viewer pane
-          if (/\bcapabilities=\b/.test(window.location)) {
-            window.open(sourceUrl);
-          } else {
-            window.location.href = sourceUrl;
-          }
-        } else {
-          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-          modal.show();
-        }
-        return false;
-      });
-    }
-    function toggleCodeHandler(show) {
-      return function(e) {
-        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
-        for (let i=0; i<cellDetails.length; i++) {
-          const details = cellDetails[i];
-          if (show) {
-            details.open = true;
-          } else {
-            details.removeAttribute("open");
-          }
-        }
-        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
-        const fromCls = show ? "hidden" : "unhidden";
-        const toCls = show ? "unhidden" : "hidden";
-        for (let i=0; i<cellCodeDivs.length; i++) {
-          const codeDiv = cellCodeDivs[i];
-          if (codeDiv.classList.contains(fromCls)) {
-            codeDiv.classList.remove(fromCls);
-            codeDiv.classList.add(toCls);
-          } 
-        }
-        return false;
-      }
-    }
-    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-    if (hideAllCode) {
-      hideAllCode.addEventListener("click", toggleCodeHandler(false));
-    }
-    const showAllCode = window.document.getElementById("quarto-show-all-code");
-    if (showAllCode) {
-      showAllCode.addEventListener("click", toggleCodeHandler(true));
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
@@ -994,51 +906,7 @@ cookieconsent.run({
         <span class="nav-page-text"><span class="chapter-title">Case Study</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
-</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Caffeine Intake as a Function of Coffee Preferences"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="co">---</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="fu">## Created by: Emma Cunningham and Anna Fratto</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="at">&gt;Project Goal: Our project intends to investigate how varying coffee preferences affect caffeine usage. We plan to test different variables such as time of day (when making the coffee), cream use, coffee type, etc., and see how that impacts the amount of caffeine someone consumes.</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-label="9"></a><span class="fu">## Broad Research Questions:</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-label="10"></a><span class="ss">- </span>What are the trends and general preferences of coffee drinkers in the US? </span>
-<span id="cb1-11"><a href="#cb1-11" aria-label="11"></a><span class="ss">- </span>What factors influence coffee intake?</span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a><span class="ss">- </span>What are the top influencers in consumer decisions to drink coffee at home vs. out? </span>
-<span id="cb1-13"><a href="#cb1-13" aria-label="13"></a><span class="ss">- </span>What do people add when making their ideal order/coffee?  </span>
-<span id="cb1-14"><a href="#cb1-14" aria-label="14"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-label="15"></a><span class="fu">## Project Inspiration </span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-label="16"></a><span class="ss">- </span>We wanted to focus on a health related topic </span>
-<span id="cb1-17"><a href="#cb1-17" aria-label="17"></a><span class="ss">- </span>We are curious about caffeine intake within college students, but data might be restricted </span>
-<span id="cb1-18"><a href="#cb1-18" aria-label="18"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-label="19"></a><span class="fu">## Potential Data Source:</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-label="20"></a><span class="ss">- </span>The Great American Coffee Taste Test - Tidy Tuesday (2024)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-label="21"></a><span class="ss">- </span>https://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md  </span>
-<span id="cb1-22"><a href="#cb1-22" aria-label="22"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a><span class="fu">## Communication Plans:</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a><span class="ss">- </span>Our communication plan is to use iMessage. We also plan to use Google Docs (when mostly doing writing and not coding) to divide the work, then add it to our qmd. We feel this way of communicating and working is most effective at dividing the work and seeing what is finished/not finished. </span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a><span class="ss">- </span>We will try and meet/work in class when we can and then on Sundays/a weekday.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a><span class="fu">## Roles:</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a><span class="ss">- </span>We feel like we do not really need someone to be the main point of contact since there are two of us, but we intend to both communicate effectively when we have questions or concerns. It also helps that we plan on using iMessage because iMessage is easy to communicate through and access/see. </span>
-<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a><span class="ss">- </span>Together, we will work on overseeing the codebase and website and making sure the code follows the “Code Styling Guide.” Before we submit, we should check the “Code Styling Guide” and ensure it fits within the expectations. </span>
-<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a><span class="fu">## Rough Implementation Plan</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a><span class="ss">- </span>Finish everything before the deadlines so we can double-check </span>
-<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a><span class="ss">- </span>Plan ahead and have meet-up times outside of class </span>
-<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a><span class="ss">- </span>We will split up work evenly and skim the other person’s work to ensure we both understand what’s happening. </span>
-<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
-</div></div></div></div></div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
