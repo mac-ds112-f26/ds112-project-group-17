@@ -40,7 +40,8 @@ coffee_small |>
   scale_fill_viridis_c(guide = "none") +
   theme_classic() +
   labs(x = "Number of respondents", y = "Favorite coffee drink",
-       title = "Most Popular Coffee Drinks")
+       title = "Most Popular Coffee Drinks",
+       caption = "Created by Anna Fratto\nDecember 10, 2026 \nSource: The Great American Coffee Taste Test")
 ```
 ## drink preferences by age!
 ```{r}
@@ -60,7 +61,8 @@ coffee_small |>
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) + scale_x_discrete(labels = ~ str_remove(.x, " years old")) +
   labs(x = "Age group", y = "Favorite coffee drink",
        fill = "Percent of\nage group",
-       title = "Favorite Coffee Drinks by Age")
+       title = "Favorite Coffee Drinks by Age",
+       caption = "Created by Anna Fratto\nDecember 10, 2026 \nSource: The Great American Coffee Taste Test")
 ```
 
 
@@ -84,7 +86,8 @@ additions_summary |>
   scale_fill_viridis_d(guide = "none") +
   theme_classic() +
   labs(x = "Percent of respondents", y = "Addition",
-       title = "What People Add to Their Coffee")
+       title = "What People Add to Their Coffee",
+       caption = "Created by Anna Fratto\nDecember 10, 2026 \nSource: The Great American Coffee Taste Test")
 ```
 
 
@@ -105,7 +108,8 @@ coffee_small |>
   theme_classic() +
   labs(x = "Percent of respondents", y = "Where they drink coffee",
        fill = "Work arrangement",
-       title = "Where People Drink Coffee")
+       title = "Where People Drink Coffee", 
+       caption = "Created by Anna Fratto\nDecember 10, 2026 \nSource: The Great American Coffee Taste Test")
 ```
 
 
