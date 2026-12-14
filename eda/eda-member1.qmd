@@ -79,13 +79,19 @@ coffee_survey %>%
     title = "Top 10 Motivations for Drinking Coffee",
     subtitle = "Most common combinations of reasons",
     x = NULL,
-    y = "Number of Respondents"
+    y = "Number of Respondents",
+    caption = str_wrap(
+      "Created by Emma Cunningham; December 6, 2026; Source: 'The Great American Coffee Taste Test'",
+      width = 55
+    )
   ) +
   theme_minimal(base_size = 13) +
   theme(
     panel.grid.major.y = element_blank(),
-    axis.text.y = element_text(face = "bold")
+    axis.text.y = element_text(face = "bold"),
+    plot.caption = element_text(hjust = 1, size = 9)
   )
+  
 ```
 ```{r}
 library(tidyverse)
@@ -117,7 +123,11 @@ coffee_survey %>%
     subtitle = "Share of respondents preferring simple, milk-based, or sweet drinks",
     x = "Age Group (Years)",
     y = "Percent of Respondents",
-    fill = "Drink Style"
+    fill = "Drink Style",
+    caption = str_wrap(
+      "Created by Emma Cunningham; December 6, 2026; Source: 'The Great American Coffee Taste Test'",
+      width = 55
+    )
   ) +
   theme_minimal(base_size = 13)
 ```
