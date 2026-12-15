@@ -59,6 +59,7 @@ book:
   chapters:
     - index.qmd
 
+
     - part: "EDA"
       chapters:
         - eda/eda-member1.qmd
@@ -72,7 +73,7 @@ book:
   - wa/wa-member2.qmd
   - wa/wa-member3.qmd
 
-
+<iframe src="Energized PM6.pdf" width="100%" height = "800px"></iframe>
 
 format:
   html:
