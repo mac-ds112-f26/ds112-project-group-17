@@ -155,3 +155,10 @@ Despite our findings, we do feel our research has some limitations. First there 
 
 ## Future Work
 If we had more time to delve deeper into this topic, we would like to have more test subjects that represent a broader population. It would also be interesting to see how geographic location impacts answers. 
+
+## Presentation Video
+
+{{< video video.mp4 >}}
+
+## Presentation Slides
+<iframe src="Energized PM6.pdf" width="100%" height="800px"></iframe>
