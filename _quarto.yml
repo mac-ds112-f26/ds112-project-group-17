@@ -46,8 +46,8 @@ book:
 
   sidebar:
     title: "Energized"
-    logo: assets/sidebar-logo.png
-    logo-alt: "Random negative space illustration"
+    logo: assests/coffee-cup-clip-art-26.jpg
+    logo-alt: "Coffee cup illustration"
     collapse-level: 2
     style: "docked"
     pinned: true
@@ -66,12 +66,7 @@ book:
         - eda/eda-member2.qmd
         - eda/eda-member3.qmd
 
-  appendices:
-  - appx/proposal.qmd
-  - appx/case-study.qmd
-  - wa/wa-member1.qmd
-  - wa/wa-member2.qmd
-  - wa/wa-member3.qmd
+
 
 
 format:

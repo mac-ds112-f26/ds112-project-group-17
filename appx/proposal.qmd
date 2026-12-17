@@ -1,5 +1,5 @@
 ---
-title: "Caffeine Intake as a Function of Coffee Preferences"
+title: "Proposal"
 ---
 
 ## Created by: Emma Cunningham and Anna Fratto
