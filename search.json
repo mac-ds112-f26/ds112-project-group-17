@@ -187,5 +187,104 @@
       "EDA",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Jefferson C.</span>"
     ]
+  },
+  {
+    "objectID": "appx/proposal.html",
+    "href": "appx/proposal.html",
+    "title": "Appendix A — Proposal",
+    "section": "",
+    "text": "Created by: Emma Cunningham and Anna Fratto",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#created-by-emma-cunningham-and-anna-fratto",
+    "href": "appx/proposal.html#created-by-emma-cunningham-and-anna-fratto",
+    "title": "Appendix A — Proposal",
+    "section": "",
+    "text": "Project Goal: Our project intends to investigate how varying coffee preferences affect caffeine usage. We plan to test different variables such as time of day (when making the coffee), cream use, coffee type, etc., and see how that impacts the amount of caffeine someone consumes.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#broad-research-questions",
+    "href": "appx/proposal.html#broad-research-questions",
+    "title": "Appendix A — Proposal",
+    "section": "Broad Research Questions:",
+    "text": "Broad Research Questions:\n\nWhat are the trends and general preferences of coffee drinkers in the US?\nWhat factors influence coffee intake?\nWhat are the top influencers in consumer decisions to drink coffee at home vs. out?\nWhat do people add when making their ideal order/coffee?",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#project-inspiration",
+    "href": "appx/proposal.html#project-inspiration",
+    "title": "Appendix A — Proposal",
+    "section": "Project Inspiration",
+    "text": "Project Inspiration\n\nWe wanted to focus on a health related topic\nWe are curious about caffeine intake within college students, but data might be restricted",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#potential-data-source",
+    "href": "appx/proposal.html#potential-data-source",
+    "title": "Appendix A — Proposal",
+    "section": "Potential Data Source:",
+    "text": "Potential Data Source:\n\nThe Great American Coffee Taste Test - Tidy Tuesday (2024)\nhttps://github.com/rfordatascience/tidytuesday/blob/main/data/2024/2024-05-14/readme.md",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#communication-plans",
+    "href": "appx/proposal.html#communication-plans",
+    "title": "Appendix A — Proposal",
+    "section": "Communication Plans:",
+    "text": "Communication Plans:\n\nOur communication plan is to use iMessage. We also plan to use Google Docs (when mostly doing writing and not coding) to divide the work, then add it to our qmd. We feel this way of communicating and working is most effective at dividing the work and seeing what is finished/not finished.\nWe will try and meet/work in class when we can and then on Sundays/a weekday.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#roles",
+    "href": "appx/proposal.html#roles",
+    "title": "Appendix A — Proposal",
+    "section": "Roles:",
+    "text": "Roles:\n\nWe feel like we do not really need someone to be the main point of contact since there are two of us, but we intend to both communicate effectively when we have questions or concerns. It also helps that we plan on using iMessage because iMessage is easy to communicate through and access/see.\nTogether, we will work on overseeing the codebase and website and making sure the code follows the “Code Styling Guide.” Before we submit, we should check the “Code Styling Guide” and ensure it fits within the expectations.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html#rough-implementation-plan",
+    "href": "appx/proposal.html#rough-implementation-plan",
+    "title": "Appendix A — Proposal",
+    "section": "Rough Implementation Plan",
+    "text": "Rough Implementation Plan\n\nFinish everything before the deadlines so we can double-check\nPlan ahead and have meet-up times outside of class\nWe will split up work evenly and skim the other person’s work to ensure we both understand what’s happening.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/case-study.html",
+    "href": "appx/case-study.html",
+    "title": "Appendix B — Case Study",
+    "section": "",
+    "text": "NoteNotes on Where New Slang Comes From\n\n\n\n📖 What the Article Does Well\n\nIntroduces the data with a story or catchy example\nDescribes how the data was collected (through a Google search) and which keywords were used\n\nThis makes the data collection replicable\n\nOpens with a table of compelling introductory stats from the last year\nPlaces graphs and visualizations within the related text, not at the end or in random, unrelated parts of the report\n\nUses a variety of graphs:\n\nLine graph\nChoropleth maps\nHeat map\n\n\nDefines the variables\nPoses the research question and previews 3 main outcomes\n\nGives historical context\nProvides definitions\n\nDiscusses the data in an entertaining way\n\n\n\n\n\n\n\n\n\nImportantAvoid\n\n\n\nDon’t open with a trigger or a gaslighting scenario just to show how much information there is. Do not use this!\n\n\n\n\n\n\n\n\nTipIdeas for Our Report\n\n\n\n\nLook around the internet to see what’s compelling and which styles could keep our audience engaged\nLook for Midwest slang or words that might stand out\nUse formatting to make key ideas pop:\n\nItalics\nBold\nLarger font size\n\n\n\n\nSource: Where New Slang Comes From — The Pudding",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+    ]
   }
 ]
