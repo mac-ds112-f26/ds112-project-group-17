@@ -46,7 +46,7 @@ book:
 
   sidebar:
     title: "Energized"
-    logo: assests/coffee-cup-clip-art-26.jpg
+    logo: assets/coffee-cup-clip-art-26.jpg
     logo-alt: "Coffee cup illustration"
     collapse-level: 2
     style: "docked"
@@ -58,13 +58,17 @@ book:
 
   chapters:
     - index.qmd
-
-
     - part: "EDA"
       chapters:
         - eda/eda-member1.qmd
         - eda/eda-member2.qmd
         - eda/eda-member3.qmd
+
+  appendices:
+    - appx/proposal.qmd
+    - appx/case-study.qmd
+
+
 
 
 
